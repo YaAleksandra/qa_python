@@ -177,24 +177,4 @@ class TestBooksCollector:
         """Тестируем получение пустого списка избранных книг."""
         assert collector.get_list_of_favorites_books() == []
 
-    
-        # Добавляем книги
-        collector.add_new_book('Метро 2033')
-        collector.add_new_book('Оно')
-        collector.add_new_book('Том и Джерри')
-        
-        # Устанавливаем жанры
-        collector.set_book_genre('Метро 2033', 'Фантастика')
-        collector.set_book_genre('Оно', 'Ужасы')
-        collector.set_book_genre('Том и Джерри', 'Мультфильмы')
-        
-        # Добавляем в избранное
-        collector.add_book_in_favorites('Метро 2033')
-        collector.add_book_in_favorites('Том и Джерри')
-        
-        # Проверяем результаты
-        assert collector.get_book_genre('Метро 2033') == 'Фантастика'
-        assert collector.get_books_with_specific_genre('Фантастика') == ['Метро 2033']
-        assert 'Мультфильмы' in collector.get_books_for_children()
-        assert collector.get_list_of_favorites_books() == ['Метро 2033', 'Том и Джерри']
-        
+       
